@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "generated_for": "wo-20261128-9eaceaf9",
+  "tessryx_baseline": "1.0.0",
+  "coupling_levels": ["L0", "L1", "L2", "L3", "L4"],
+  "consumers": [
+    {
+      "project": "<project name>",
+      "repo": "<org>/<repo>",
+      "zone": "zone2 | zone3 | none",
+      "coupling_depth": "L0 | L1 | L2 | L3 | L4",
+      "imported_surface": "<public facade | facade + domain pack name | internal modules | vendored>",
+      "storage_mode": "<bitemporal API | direct schema access | none>",
+      "current_version": "<version or commit sha or none>",
+      "migration_needed": "<free text or none>",
+      "blocked_on_migration": false,
+      "owner": "<name>",
+      "notes": "<free text>"
+    }
+  ]
+}
