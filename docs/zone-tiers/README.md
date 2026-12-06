@@ -23,7 +23,7 @@ Assign one level per consumer. The level drives whether the consumer can be a pl
 
 ## Tiering matrix
 
-For each consumer record: project, repo path, current coupling depth, imported surface, storage mode, current TESSRYX version, target zone, migration work, and owner. The machine-readable shape lives in `roster.template.json`. Placement rule:
+For each consumer record: project, repo path, current coupling depth, imported surface, storage mode, current TESSRYX version, target zone, migration work, and owner. The machine-readable shape lives in `roster.template.json`. The step-by-step procedure for producing one record from a consumer's repo lives in `audit-procedure.md`. Placement rule:
 
 1. Regulated, audited or government-facing use is Zone 3 regardless of coupling depth.
 2. Everything else is Zone 2. L3 and L4 consumers stay in Zone 2 only after migration work is scheduled; until then they are flagged `blocked_on_migration` and keep their current pin.
@@ -58,4 +58,4 @@ Any failed item blocks the release; the fork is not published.
 
 ## What this note does not do
 
-It does not name the consumers, because the roster was not recorded in this repo and the run that produced this note could not read the other checkouts. That roster is the next step, and it needs the authoritative list from David before it can be filled in.
+It does not name the consumers, because the roster was not recorded in this repo and the run that produced this note could not read the other checkouts. That roster is the next step, and it needs the authoritative list from David before it can be filled in. `audit-procedure.md` lists a few unconfirmed candidate paths noticed on the filesystem as a seed for that list, but it is not the roster either.
