@@ -1,0 +1,15 @@
+{
+  "ran": false,
+  "result": null,
+  "data": "docs/prototypes/bitemporal_stateful.py (SegmentStore prototype); tessryx==1.0.0 not importable in this workspace",
+  "not_run_because": "missing dependency tessryx: `import tessryx` raises ModuleNotFoundError, and installs are not permitted here, so the public as-of API could not be inspected or adapted.",
+  "next": [
+    {
+      "task": "Provide tessryx==1.0.0 in the workspace, then replace SegmentStore in docs/prototypes/bitemporal_stateful.py with a thin adapter over its public as-of calls and rerun the 500-sequence harness.",
+      "why": "The adapter cannot be written without the real API signatures, and guessing them would not test actual package semantics.",
+      "obvious": true,
+      "repo": "silent-ampersand/ganglion",
+      "needs_david": "Install or vendor tessryx==1.0.0 into the worktree environment."
+    }
+  ]
+}
