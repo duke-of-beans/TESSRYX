@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "The vehicle-build pack checks 5 part types against 7 constraint edges (4 voltage match, 2 current limit, 1 power rating). A good 48V BOM gave 0 mismatches and a bad BOM gave 6, covering every constraint kind (e.g. 60V pack vs 48V motor, 2400W peak vs 1500W motor). 3 unit tests pass.",
+  "data": "Two hand-written generic e-moped BOMs (GOOD, BAD) in docs/prototypes/vehicle_build.py; no real parts catalogue.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Re-express the vehicle-build pack in the real TESSRYX domain-pack format and run the same two BOMs through it.",
+      "why": "The prototype is plain Python tables, so it does not yet show a Zone 2 pack running on TESSRYX.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add a small table of real e-moped batteries, controllers and motors and check real BOMs against it.",
+      "why": "The demo values are generic, so real spec sheets would show whether the checks catch real mismatches.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Suggest the nearest compatible replacement part when an edge fails.",
+      "why": "Flagging a mismatch is half the value; a fix suggestion would make it useful before buying.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
