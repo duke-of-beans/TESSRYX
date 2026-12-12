@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Ran 500 random 6-step sequences (16 as-of queries per step) through a stdlib state machine: the correct segment store matched the replay oracle on every query (0 disagreements), while a naive retract bug made 337/500 sequences diverge and the shrinker reduced it to a 2-operation counterexample: correct(a,value=0,valid_from=2); retract(a,valid_from=0) giving as_of(a,valid_time=2,tx_time=2) model=None store=0. The repo has no Python storage module and no hypothesis dependency, so this ran against a self-contained reference/naive store, not TESSRYX v1.0.0.",
+  "data": "docs/prototypes/bitemporal_stateful.py self-contained bitemporal store plus replay oracle; 500 seeds x 6 ops x 16 as-of queries; TESSRYX v1.0.0 storage was not present in this repo (git ls-files shows docs only).",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Point the harness at the real tessryx==1.0.0 bitemporal API, replacing SegmentStore with a thin adapter over the public as-of calls.",
+      "why": "The prototype only exercised a local store; the actual package storage semantics are what the Zone 3 gate depends on.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Port BitemporalStateMachine to a real hypothesis.stateful.RuleBasedStateMachine in a dev environment that has hypothesis installed.",
+      "why": "The idea targets Hypothesis stateful testing; this run used a stdlib stand-in because hypothesis is unavailable here.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add generated bitemporal round-trip sequences to the YUMA acceptance gate.",
+      "why": "The Zone 3 gate names bitemporal round-trips but has no generated-sequence test behind it.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
