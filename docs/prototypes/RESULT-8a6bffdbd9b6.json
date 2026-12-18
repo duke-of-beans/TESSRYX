@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Wired TESSRYX_FACADE_V2 into an importable tessryx facade and ran the byte-for-byte gate on both shapes: 18 scripted calls over all 8 v1 methods compared 977 bytes each with 0 mismatches both flag-off (v1 vs v1) and flag-on (v1 vs v2 aliases); v1 advertises 1 flat group while v2 advertises 3 (search, nodes, edges), and the suite is 80/80 with 10 new package tests. Caveat: this worktree is the docs/record layer, so the published engine's facade source was not present; the package here implements the documented v1 flat names rather than patching that external checkout.",
+  "data": "tessryx/facade.py and tessryx/compat.py over an in-memory node/edge store, with the demo in docs/prototypes/tessryx_facade.py now re-exporting the package; no visual changes.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Port tessryx/facade.py and tessryx/compat.py into the engine source checkout and replace the representative flat names with the actual v1 method list, then rerun the byte gate both ways.",
+      "why": "This worktree has no shipped facade, so the gate proves the shape over representative names, not the real public API.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Run the byte gate against tessryx==1.0.0 installed in a network-enabled scratch env and diff its real public method set against the 8 names used here.",
+      "why": "The installed package is the data that can confirm or correct the representative v1 names the gate currently exercises.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add the byte-for-byte gate to the Zone 3 YUMA acceptance checklist and CI so enabling TESSRYX_FACADE_V2 cannot ship without a passing gate.",
+      "why": "Zone 3 policy item 4 requires byte-for-byte facade compatibility but no executable check enforced it before.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
