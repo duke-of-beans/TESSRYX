@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Graphiti 1.0.1's documented surface is 3 public groups (one unified search plus node and edge namespaces) with major-only breaking changes; TESSRYX v1.0.0 documents a single flat facade over a bitemporal store plus provenance and blast radius. The set difference yields 4 steals (unified search, node namespace, edge namespace, published semver stability set) and 5 areas where TESSRYX is already ahead, and Graphiti's semver does suit Zone 2 exact pinning because major is the breaking boundary (keep the exact production pin and schema/migration gates). Caveat: neither package was installed or inspected in this docs-only, no-network worktree, so the Graphiti side comes from the work-order brief, not the package.",
+  "data": "Documented surfaces only: work-order brief wo-20261218-7db35089 for Graphiti 1.0.1 (search, node/edge namespaces, semver) and docs/zone-tiers/README.md + docs/next-steps/*.md for TESSRYX v1.0.0; the scorecard in docs/prototypes/graphiti_vs_tessryx.py computes 4 steals and 5 ahead-tags, 10 tests pass.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Swap the TESSRYX facade's flat surface for one unified search plus node/edge namespaces behind a flag, keeping the current names as aliases.",
+      "why": "The 4 steals are the part that can be adopted without touching storage, and a flag lets the pitch compare both shapes.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Install graphiti==1.0.1 in a scratch env with network and re-run the scorecard against its real public modules to confirm the 3-group surface and semver claim.",
+      "why": "This run took the Graphiti surface from the work-order brief, so those numbers are not yet verified against the package.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Write down the exact public namespace set and feed it to docs/zone-tiers/zone_audit.py so private imports are checked against an enumerated set.",
+      "why": "Graphiti's semver promise only works because the public set is written down; TESSRYX has the pin policy but not the enumerated set.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
