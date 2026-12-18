@@ -1,0 +1,29 @@
+{
+  "ran": false,
+  "result": null,
+  "data": "docs/prototypes/graphiti_surface_probe.py, which imports graphiti / graphiti_core and checks their real top-level namespaces and __version__; probed the python3.14 environment in this worktree, where importlib.util.find_spec('graphiti') and find_spec('graphiti_core') both return None.",
+  "not_run_because": "missing dependency graphiti: neither graphiti nor graphiti_core is importable here, importlib.metadata lists no graphiti/graphiti-core distribution, and this sandbox has no network and denies pip install, so the 3-group surface and semver claim could not be checked against the real package. The stdlib probe and its 14 tests are built and passing; they report installed=false with the reason instead of guessing.",
+  "next": [
+    {
+      "task": "Vendor or install graphiti==1.0.1 (likely graphiti-core) into the worktree env, then run python3 docs/prototypes/graphiti_surface_probe.py --json and feed the observed groups into the scorecard.",
+      "why": "The probe is finished but has never seen the real package, so the 3-group and semver numbers still come from the work-order brief.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": "Allow a networked scratch install, or vendor the graphiti/graphiti-core wheel into the worktree."
+    },
+    {
+      "task": "Pin the correct distribution name in the work order: Zep's Graphiti publishes as graphiti-core and imports as graphiti_core, while the brief says graphiti==1.0.1.",
+      "why": "The probe had to guess two import names because the brief's package name may not be installable under that exact name.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add a CI job that runs graphiti_surface_probe.py against a pinned real Graphiti release so the scorecard cannot silently drift from the package.",
+      "why": "The current numbers were never machine-checked, which is exactly how this work-order gap appeared.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}

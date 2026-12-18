@@ -16,6 +16,13 @@ policy) plus Graphiti's well-known temporal-edge model (`valid_at` /
 computed by `graphiti_vs_tessryx.py` from those documented facts, so they are
 reproducible but not yet verified against the live packages.
 
+A follow-up probe now exists for that last gap:
+`graphiti_surface_probe.py` imports `graphiti` / `graphiti_core` when present and
+reports the real version, top-level groups, and whether the 3-group and semver
+claims hold. In this environment it reports `installed: false` (neither name is
+importable, and `pip install` / network are unavailable), so the numbers above
+are still brief-derived, not package-verified.
+
 ## Side by side
 
 | | Graphiti 1.0.1 | TESSRYX v1.0.0 |
@@ -90,5 +97,6 @@ as-of storage, provenance, blast radius, and zone pinning. That is a clean
 ```bash
 python3 docs/prototypes/graphiti_vs_tessryx.py --compare
 python3 docs/prototypes/graphiti_vs_tessryx.py --json
-python3 -m unittest tests.test_graphiti_vs_tessryx -v
+python3 docs/prototypes/graphiti_surface_probe.py --json
+python3 -m unittest tests.test_graphiti_vs_tessryx tests.test_graphiti_surface_probe -v
 ```
