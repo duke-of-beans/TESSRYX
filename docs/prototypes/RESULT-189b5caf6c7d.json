@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "A flag-switched facade prototype shows both shapes over one store: v1 is 1 flat group with 8 CRUD names, v2 is 3 groups (search, nodes, edges) with all 8 v1 names still working as aliases, and one unified search returned 2 mixed node hits for 'search' in the demo. 13 new unit tests pass and the full suite is 56/56, covering flag defaults, env parsing, alias/namespace parity, scoped search, and ranked mixed results.",
+  "data": "In-memory representative node/edge records in docs/prototypes/tessryx_facade.py (the real tessryx package and bitemporal store are not in this docs/tests-only repo); no visual changes.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Wire the same TESSRYX_FACADE_V2 flag into the real tessryx facade in the package repo, keep the v1 methods as aliases, and run the byte-for-byte facade check on both shapes.",
+      "why": "The prototype proves the shape swap over a fake store; the real facade and its compatibility gate are where the change has to land.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Install graphiti==1.0.1 in a network-enabled scratch environment and match its actual unified-search signature and return shape.",
+      "why": "The search signature here is invented from the brief, so the real package is the data that would validate or correct it.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Enumerate the v2 public group set and feed it to docs/zone-tiers/zone_audit.py so private-import checks use an explicit set.",
+      "why": "The prototype now names the three groups, which makes the audit's public-surface check mechanically exact instead of a convention.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
