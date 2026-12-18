@@ -1,0 +1,29 @@
+{
+  "ran": false,
+  "result": null,
+  "data": "docs/prototypes/graphiti_search_shape.py probes the python3.14 environment for graphiti_core/graphiti and, when present, uses inspect.signature plus dataclass/__annotations__ introspection to report the real unified-search parameters and return fields; probed this worktree, where importlib.util.find_spec('graphiti_core') and find_spec('graphiti') both return None. 12 new tests pass; the full suite is 82/82.",
+  "not_run_because": "missing dependency graphiti: neither graphiti_core nor graphiti is importable, importlib.metadata lists no graphiti/graphiti-core distribution, and this sandbox denies pip install and network access, so the real graphiti==1.0.1 unified-search signature and return shape could not be read. The stdlib inspector is built and tested; it reports installed=false with the reason instead of inventing a signature.",
+  "next": [
+    {
+      "task": "Vendor or install graphiti==1.0.1 (graphiti-core) into the worktree environment, then run python3 docs/prototypes/graphiti_search_shape.py --json and record the real search signature and return fields.",
+      "why": "The inspector is finished but has never seen the real package, so the search shape is still the brief-derived invention this order exists to correct.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": "Allow a networked scratch install or vendor the graphiti-core wheel into the worktree."
+    },
+    {
+      "task": "Apply the observed parameter names and return fields to the v2 search in docs/prototypes/tessryx_facade.py, keeping the current shape as a flag-off alias.",
+      "why": "Once the real signature is known, the facade can match it instead of guessing, which is the whole point of the comparison.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add a CI job that installs a pinned graphiti-core and runs graphiti_search_shape.py so the recorded signature cannot silently drift.",
+      "why": "The shape was never machine-checked, which is exactly how this gap appeared.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
