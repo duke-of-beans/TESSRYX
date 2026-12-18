@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Ran 500 random 8-operation bitemporal histories (16 as-of queries per operation) against the only store in this repo: the reference store passed all four invariants, while the realistic retract bug failed as-of consistency on 421/500 sequences and shrank to 2 operations - correct(a,value=0,valid_from=2) @tx=0; retract(a,valid_from=6) @tx=1 gives as_of(a,valid_time=6,tx_time=1) oracle=None store=0 - but passed no-overlap (0/500), correction idempotence (0/500) and round-trip (0/500), and a second append-style bug was caught by as-of (402/500), overlap (452/500) and idempotence (500/500). So as-of-against-an-oracle is the only invariant with teeth for the retract class, and round-trip caught none of the three variants; TESSRYX itself has no production bitemporal module (tessryx/ is facade+compat only) and hypothesis is not installed here, so this ran on the prototype SegmentStore with a stdlib generator/shrinker while the Hypothesis port ships and skips.",
+  "data": "docs/prototypes/bitemporal_stateful.py SegmentStore variants (correct, retract_bug, append_bug) via docs/prototypes/bitemporal_properties.py; 500 seeds x 8 ops x 2 keys x 8 valid times; full test suite 98 passed; no production TESSRYX bitemporal storage module present in git ls-files.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Locate/install the real tessryx==1.0.0 bitemporal store and replace make_store() with an adapter over its public as-of API, then rerun the same 500-sequence campaign.",
+      "why": "The premise names a production storage module that is absent from this repo, so every number here is on the prototype SegmentStore.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Make oracle-based as-of consistency a required Zone 3 acceptance check, not just interval, idempotence and round-trip checks.",
+      "why": "The realistic retract bug passed all three structural invariants; only comparison against the replay oracle caught it.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add hypothesis to the dev/CI image and execute docs/prototypes/bitemporal_hypothesis_props.py so the named tool guards the v1.0.0 pin.",
+      "why": "Hypothesis is unavailable in this sandbox, so the real port ships but skips and only the stdlib runner produced these numbers.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
