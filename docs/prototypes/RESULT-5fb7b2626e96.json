@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Replaced the 500-sequence sample with a complete enumeration of the store's finite operation space (98 ops per step): all 98 one-op and 9,604 two-op sequences against the correct, retract-bug and append-bug stores for all four invariants, plus all 941,192 three-op sequences for the correct store on as-of and no-overlap. The correct store failed nothing (0/9,604 at length 2 for all four invariants; 0/941,192 as-of and 0/941,192 no-overlap at length 3), the realistic retract bug failed as-of consistency on exactly 504/9,604 two-op sequences (first: as_of(a,valid_time=1,tx_time=1) oracle=None store=0) while no-overlap, idempotence and round-trip stayed 0/9,604, and the append bug failed as-of 1,764/9,604, no-overlap 2,352/9,604 and idempotence 9,408/9,604 (84/98 already at length 1) with round-trip 0. So oracle-based as-of is the only invariant that catches the retract class and round-trip catches nothing; caveat: hypothesis is still not installed and the production TESSRYX bitemporal module is absent from this worktree, so this is the merged stdlib property engine over the prototype SegmentStore, not the Hypothesis library or tessryx==1.0.0.",
+  "data": "docs/prototypes/bitemporal_stateful.py SegmentStore variants (correct, retract_bug, append_bug) over its complete finite alphabet (2 keys x 7 valid times x 3 values = 98 ops/step) via docs/prototypes/bitemporal_exhaustive.py; 98 length-1 + 9,604 length-2 sequences x 4 invariants x 3 variants, plus 941,192 length-3 sequences x as-of/no-overlap for the correct store; 5 new tests pass.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Provide or vendor the real tessryx==1.0.0 bitemporal store, replace make_store() with an adapter over its public as-of API, and rerun this exhaustive campaign against it.",
+      "why": "Every number here is on the prototype SegmentStore because the production bitemporal module is not in this worktree.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Make oracle-based as-of consistency a required Zone 3 acceptance check instead of relying on no-overlap, idempotence or round-trip.",
+      "why": "The realistic retract bug passed no-overlap, idempotence and round-trip on all 9,604 two-op sequences and was caught only by as-of against the replay oracle.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Add hypothesis to the dev/CI image and execute the merged bitemporal_hypothesis_props.py so the named tool, not only the stdlib engine, guards the v1.0.0 pin.",
+      "why": "Hypothesis still raises ModuleNotFoundError here, so PR #10's real Hypothesis port shipped but has never executed.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
