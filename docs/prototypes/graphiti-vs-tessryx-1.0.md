@@ -23,6 +23,13 @@ claims hold. In this environment it reports `installed: false` (neither name is
 importable, and `pip install` / network are unavailable), so the numbers above
 are still brief-derived, not package-verified.
 
+`graphiti_vs_tessryx_live.py` runs the comparison against the real importable
+TESSRYX package instead of the documented table. The live run finds the v1 facade
+advertises 1 flat group over 8 methods, `TESSRYX_FACADE_V2` advertises exactly
+the 3 Graphiti groups (`search`, `nodes`, `edges`) and preserves all 8 v1
+methods, and the v2 shape covers **3/3** of Graphiti's documented groups (v1
+covers 0/3). The Graphiti half is still the brief because the package is absent.
+
 ## Side by side
 
 | | Graphiti 1.0.1 | TESSRYX v1.0.0 |
@@ -97,6 +104,7 @@ as-of storage, provenance, blast radius, and zone pinning. That is a clean
 ```bash
 python3 docs/prototypes/graphiti_vs_tessryx.py --compare
 python3 docs/prototypes/graphiti_vs_tessryx.py --json
+python3 docs/prototypes/graphiti_vs_tessryx_live.py --json
 python3 docs/prototypes/graphiti_surface_probe.py --json
-python3 -m unittest tests.test_graphiti_vs_tessryx tests.test_graphiti_surface_probe -v
+python3 -m unittest tests.test_graphiti_vs_tessryx tests.test_graphiti_vs_tessryx_live tests.test_graphiti_surface_probe -v
 ```

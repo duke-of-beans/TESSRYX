@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Ran the comparison against the real importable tessryx package: its v1 facade advertises 1 flat group over 8 methods, while TESSRYX_FACADE_V2 advertises exactly Graphiti's 3 documented groups (search, nodes, edges), so the live v2 shape covers 3/3 of Graphiti's groups versus v1's 0/3 with all 8 v1 methods preserved. Graphiti itself is still not importable (graphiti and graphiti_core are absent, no distribution is installed, and there is no network), so its 3-group and semver claims remain brief-derived: the Graphiti side is documented, not live.",
+  "data": "python3 docs/prototypes/graphiti_vs_tessryx_live.py over the real tessryx package (tessryx/facade.py) in v1 and TESSRYX_FACADE_V2 shapes, plus graphiti_surface_probe.py presence check and the documented Graphiti 1.0.1 surface; 9 new tests, full suite 112 passed.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Vendor or install graphiti-core (import graphiti_core) into a network-enabled scratch env and rerun docs/prototypes/graphiti_vs_tessryx_live.py so the Graphiti side is the real package, not the brief.",
+      "why": "The finding is half-live: the 3-group/semver claim is still documented-only because neither graphiti nor graphiti_core is importable here.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": "Allow a networked scratch install or vendor the graphiti-core wheel into the worktree."
+    },
+    {
+      "task": "Add a CI job that installs a pinned graphiti-core and runs graphiti_surface_probe.py plus graphiti_vs_tessryx_live.py so the coverage numbers cannot silently drift.",
+      "why": "Live comparison is only trustworthy when it runs against a pinned real package on every change.",
+      "obvious": false,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    },
+    {
+      "task": "Feed the real v2 group set (search, nodes, edges) and the 8 flat v1 names into docs/zone-tiers/zone_audit.py as the enumerated public set.",
+      "why": "The live run confirms these exact names exist, so zone_audit can check private imports against a real surface instead of a convention.",
+      "obvious": true,
+      "repo": "duke-of-beans/TESSRYX",
+      "needs_david": null
+    }
+  ]
+}
