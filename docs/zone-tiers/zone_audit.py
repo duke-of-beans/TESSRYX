@@ -52,6 +52,20 @@ SKIP_DIRS = {
     "site-packages",
 }
 
+# Enumerated from the live facade run (tessryx/facade.py): v2 groups + 8 flat v1 names.
+# Tests pin this to the package so it cannot drift.
+V2_GROUPS = ("search", "nodes", "edges")
+FLAT_V1_NAMES = (
+    "put_node", "get_node", "remove_node", "all_nodes",
+    "put_edge", "get_edge", "remove_edge", "all_edges",
+)
+FACADE_PUBLIC = frozenset(
+    V2_GROUPS
+    + FLAT_V1_NAMES
+    + ("Facade", "NodeNamespace", "EdgeNamespace", "facade_from_env",
+       "TRUTHY", "FLAT_NODE_NAMES", "FLAT_EDGE_NAMES", "V2_GROUPS")
+)
+
 REQUIREMENT_PREFIX = "requirements"
 MANIFEST_NAMES = (
     "pyproject.toml",
@@ -132,7 +146,7 @@ def _rel(root: Path, path: Path) -> str:
 
 
 def _module_level(module: str, public_domain_packs: frozenset[str]):
-    if module == "tessryx":
+    if module in ("tessryx", "tessryx.facade"):
         return "facade", None
     for pack in public_domain_packs:
         if module == pack or module.startswith(pack + "."):
@@ -178,6 +192,13 @@ def _scan_python(root: Path, public_domain_packs: frozenset[str]):
                     )
                     if pack:
                         findings[-1].detail = pack
+                    if module == "tessryx.facade":
+                        for alias in node.names:
+                            if alias.name not in FACADE_PUBLIC:
+                                findings.append(
+                                    Finding(rel, node.lineno, "internal_import",
+                                            f"tessryx.facade.{alias.name}")
+                                )
                     for alias in node.names:
                         if alias.asname:
                             aliases.add(alias.asname)
