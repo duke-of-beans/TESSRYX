@@ -51,6 +51,23 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(record.current_version, "==1.0.0")
         self.assertFalse(record.blocked_on_migration)
 
+    def test_facade_public_set_matches_package(self):
+        from tessryx import facade
+        import zone_audit
+
+        self.assertEqual(zone_audit.V2_GROUPS, facade.V2_GROUPS)
+        self.assertEqual(
+            zone_audit.FLAT_V1_NAMES, facade.FLAT_NODE_NAMES + facade.FLAT_EDGE_NAMES
+        )
+        self.assertLessEqual(set(facade.__all__), zone_audit.FACADE_PUBLIC)
+
+    def test_facade_public_import_is_l1_private_is_l3(self):
+        ok = self.audit({"a.py": "from tessryx.facade import Facade, put_node\n"})
+        self.assertEqual(ok.coupling_depth, "L1")
+        bad = self.audit({"a.py": "from tessryx.facade import _haystack\n"})
+        self.assertEqual(bad.coupling_depth, "L3")
+        self.assertIn("tessryx.facade._haystack", bad.imported_surface)
+
     def test_domain_pack_consumer_is_l2(self):
         record = self.audit(
             {

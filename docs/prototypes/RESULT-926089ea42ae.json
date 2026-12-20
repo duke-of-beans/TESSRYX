@@ -1,0 +1,22 @@
+{
+  "ran": true,
+  "result": "zone_audit.py now carries the enumerated public set (3 v2 groups: search, nodes, edges; 8 flat v1 names; plus the facade's exported classes/helpers) and flags any `from tessryx.facade import X` outside it as an internal import (L3). 2 new tests (set pinned to tessryx.facade, public=L1 vs private=L3); tests.test_zone_audit passes 25/25.",
+  "data": "tessryx/facade.py in this worktree (V2_GROUPS, FLAT_NODE_NAMES, FLAT_EDGE_NAMES, __all__) and synthetic consumer repos in tests/test_zone_audit.py",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Run zone_audit.py against the real consumer checkouts in the roster to see which actually import private facade names.",
+      "why": "The new check has only been exercised on synthetic repos.",
+      "obvious": true,
+      "repo": "duke-of-beans/tessryx",
+      "needs_david": null
+    },
+    {
+      "task": "Extend the check to attribute access on a facade instance (e.g. facade._store) and to `import tessryx.facade as f; f._x`.",
+      "why": "Only from-imports are checked today, so private attribute use is missed.",
+      "obvious": false,
+      "repo": "duke-of-beans/tessryx",
+      "needs_david": null
+    }
+  ]
+}
