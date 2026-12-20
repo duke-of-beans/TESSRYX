@@ -1,13 +1,13 @@
 # TESSRYX — STATUS
 
 Status: engine
-Last Updated: 2026-12-19
-Last Recorded: wo-20261219-611657db — Greg did: Run it: Graphiti just hit 1.0 with a stable temporal graph API; compare it to TESSRYX
+Last Updated: 2026-12-20
+Last Recorded: wo-20261220-b0554bf4 — Greg did: Next step: Graphiti just hit 1.0 with a stable temporal graph API; compare it to TESSRYX
 
 <!-- work-orders:begin (generated from portfolio.orders by the record step; edits inside this block are overwritten) -->
 ## Work orders
 
-_Generated 2026-12-19T23:09:34.451Z from the work-order store. Done means verified and recorded; the live view is GregLite._
+_Generated 2026-12-20T03:15:51.129Z from the work-order store. Done means verified and recorded; the live view is GregLite._
 
 **Project:** tessryx (TESSRYX, engine)
 
@@ -36,6 +36,7 @@ None.
 
 ### Recently recorded (last 30 days)
 
+- 2026-12-20 `wo-20261220-b0554bf4` **Greg did: Next step: Graphiti just hit 1.0 with a stable temporal graph API; compare it to TESSRYX** (tessryx) — [duke-of-beans/TESSRYX#26](https://github.com/duke-of-beans/TESSRYX/pull/26) · merged, checks green; not watched: the order named no monitors (G8), so real use was not checked
 - 2026-12-19 `wo-20261219-611657db` **Greg did: Run it: Graphiti just hit 1.0 with a stable temporal graph API; compare it to TESSRYX** (tessryx) — [duke-of-beans/TESSRYX#24](https://github.com/duke-of-beans/TESSRYX/pull/24) · merged, checks green
 - 2026-12-19 `wo-20261219-fdffa647` **Greg did: Run it: Let Hypothesis hammer TESSRYX's bitemporal storage before Zone 3** (tessryx) — [duke-of-beans/TESSRYX#22](https://github.com/duke-of-beans/TESSRYX/pull/22) · merged, checks green
 - 2026-12-19 `wo-20261218-c89cb95a` **Greg did: Next step: Graphiti just hit 1.0 with a stable temporal graph API; compare it to TESSRYX** (tessryx) — [duke-of-beans/TESSRYX#16](https://github.com/duke-of-beans/TESSRYX/pull/16) · merged, checks green; not watched: the order named no monitors (G8), so real use was not checked
@@ -46,5 +47,5 @@ None.
 - 2026-12-15 `wo-20261212-6858a907` **Intention: Formalize Zone 2 (commercial tier) and create Zone 3 (high-stakes/govt). Steps: (1) Map al** (tessryx) — [duke-of-beans/TESSRYX#12](https://github.com/duke-of-beans/TESSRYX/pull/12) · merged, checks green
 - 2026-12-14 `wo-20261212-a8ab0b80` **Prototype for a pitch: Check your e-moped parts list for mismatches before you buy** (tessryx) — [duke-of-beans/TESSRYX#8](https://github.com/duke-of-beans/TESSRYX/pull/8) · merged, checks green; not watched: the order named no monitors (G8), so real use was not checked
 
-<!-- work-orders:recorded wo-20261212-6858a907 wo-20261212-734b7c96 wo-20261212-a8ab0b80 wo-20261218-7db35089 wo-20261218-98e97e8d wo-20261218-a27a2eb6 wo-20261218-c89cb95a wo-20261219-611657db wo-20261219-fdffa647 -->
+<!-- work-orders:recorded wo-20261212-6858a907 wo-20261212-734b7c96 wo-20261212-a8ab0b80 wo-20261218-7db35089 wo-20261218-98e97e8d wo-20261218-a27a2eb6 wo-20261218-c89cb95a wo-20261219-611657db wo-20261219-fdffa647 wo-20261220-b0554bf4 -->
 <!-- work-orders:end -->
