@@ -36,6 +36,15 @@ For each consumer record: project, repo path, current coupling depth, imported s
 - Pin changes are their own commit with the upgrade note, never bundled with feature work.
 - A consumer may not import private modules. If it needs one, that need is an upstream facade gap to file against TESSRYX, not a local workaround.
 
+### Packaging (implemented in this repo)
+
+The package itself is a PEP 621 project in `pyproject.toml`:
+
+- `[project] name = "tessryx"` and `version = "1.0.0"` (the exact Zone 2 pin string is `tessryx==1.0.0`).
+- The version also lives in `tessryx/version.py` as `__version__` and `ZONE2_PIN`, re-exported from `tessryx`.
+- `tessryx/release.py` is the executable release contract. `python3 -m tessryx.release` (or `--json`) prints the name, version, exact Zone 2 pin, `requires-python` and public surface, and exits non-zero if `pyproject.toml`, `tessryx.version.__version__` and the Zone 2 baseline disagree, or if a frozen v1 facade name is missing.
+- `tests/test_tessryx_release.py` ties `pyproject.toml`, `tessryx.version`, `zone_audit.BASELINE` and `roster.template.json`'s `tessryx_baseline` to the same `1.0.0`, so a version bump in one place without the others fails CI.
+
 ## Zone 3 fork policy
 
 - Separate private repo, created from the `v1.0.0` tag, with `upstream` pointing at the public TESSRYX repo.
