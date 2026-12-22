@@ -9,6 +9,7 @@ from .facade import (  # noqa: F401
     NodeNamespace,
     facade_from_env,
 )
+from .version import ZONE2_PIN, __version__  # noqa: F401
 
 __all__ = [
     "FLAT_EDGE_NAMES",
@@ -17,5 +18,7 @@ __all__ = [
     "EdgeNamespace",
     "Facade",
     "NodeNamespace",
+    "ZONE2_PIN",
+    "__version__",
     "facade_from_env",
 ]
